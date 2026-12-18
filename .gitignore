@@ -11,5 +11,6 @@ __pycache__/
 *.zip
 local-acceptance*/
 local/
+/skill-profiles/
 skills/vector-ppt-word-pdf/profiles/*.json
 !skills/vector-ppt-word-pdf/profiles/default.json

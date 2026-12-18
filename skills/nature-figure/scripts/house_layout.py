@@ -46,6 +46,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import math
 import os
 import re
@@ -82,8 +83,25 @@ FONT_FAMILY = "Graphik"
 SEMIBOLD_FAMILY = "Graphik Semibold"   # face name used in hand-off SVG text
 MATH_FAMILY = "Latin Modern Math"
 _FONT_ROOT = Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts'
-GRAPHIK_DIR = Path(os.environ.get('NATURE_FIGURE_GRAPHIK_DIR', _FONT_ROOT))
-MATH_FONT_FILE = Path(os.environ.get('NATURE_FIGURE_MATH_FONT', _FONT_ROOT / 'latinmodern-math.ttf'))
+
+
+def _local_fonts():
+    # Local settings live beside the skills tree. Do not evaluate shell scripts.
+    if os.environ.get('NATURE_FIGURE_GRAPHIK_DIR') and os.environ.get('NATURE_FIGURE_MATH_FONT'):
+        return {}
+    config = Path(__file__).resolve().parents[3] / 'skill-profiles' / 'scientific-figure-workflow' / 'fonts.json'
+    if not config.is_file():
+        return {}
+    data = json.loads(config.read_text(encoding='utf-8-sig'))
+    if not isinstance(data, dict) or any(key not in ('graphik_dir', 'math_font') or
+            not isinstance(value, str) or not Path(value).is_absolute() for key, value in data.items()):
+        raise ValueError(f'Expected absolute graphik_dir and/or math_font paths in {config}')
+    return data
+
+
+_fonts = _local_fonts()
+GRAPHIK_DIR = Path(os.environ.get('NATURE_FIGURE_GRAPHIK_DIR') or _fonts.get('graphik_dir', _FONT_ROOT))
+MATH_FONT_FILE = Path(os.environ.get('NATURE_FIGURE_MATH_FONT') or _fonts.get('math_font', _FONT_ROOT / 'latinmodern-math.ttf'))
 # Regular, Italic, Semibold, Semibold Italic only: no Bold/Medium/Light faces.
 GRAPHIK_FILES = (
     "Graphik-Regular.ttf",

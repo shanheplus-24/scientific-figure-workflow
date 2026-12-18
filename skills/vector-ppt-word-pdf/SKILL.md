@@ -10,7 +10,7 @@ description: >-
 
 ## 开始前
 
-- 阅读[内置规范](profiles/style.md)与[默认配置](profiles/default.md)。图中文字用 Graphik 7 pt，强调用真实 Semibold，数学用 Latin Modern Math。六色板和 Word 样式随技能提供。运行 `python scripts/profile_check.py` 检查默认值。项目差异另用继承 default 的 JSON，可从环境变量 `SCIENTIFIC_FIGURE_PROFILES` 指定的目录按名称读取，按脚本支持的参数显式传入。用户要求原样复制时保留原样。
+- 阅读[内置规范](profiles/style.md)与[默认配置](profiles/default.md)。图中文字用 Graphik 7 pt，强调用真实 Semibold，数学用 Latin Modern Math。六色板和 Word 样式随技能提供。运行 `python scripts/profile_check.py` 检查默认值。项目差异另用继承 default 的 JSON，按名称从 `SCIENTIFIC_FIGURE_PROFILES` 指定的目录读取。未设置时在 `skills` 的同级目录 `skill-profiles/scientific-figure-workflow/` 查找。该目录的 `fonts.json` 仅用于绘图字体路径。根据脚本支持的选项显式传入项目配置。用户要求原样复制时保留原样。
 - 下列路径相对于本技能。完整流程使用 Windows 桌面版 Office 和 Python，依赖见仓库根目录 `requirements-windows.txt`。脚本参数见 `--help` 或文件开头。
 - 分别报告结构检查、Office 实测和目视复核的结果。保存失败证据，未验证的环节单独列出。
 - 工作副本、日志、哈希与差异图进 `Validation/`，每次写新的文件名。未授权不覆盖输入、不注册字体、不关闭用户进程。PowerPoint 只开自己的只读副本，只关该副本，不 `Quit()`；Word 占用时停止，COM 工具验证私有实例后才操作和关闭。

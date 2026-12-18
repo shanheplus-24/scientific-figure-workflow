@@ -102,6 +102,12 @@ python -B .\skills\vector-ppt-word-pdf\scripts\house_profile.py sample
 
 将上面的目录改成备份所在位置。支持 `--profile` 的工具可按名称选取项目，也可以直接传 JSON 路径。Word 全文排版使用内置默认配置。项目设置不会自动上传，新电脑需要单独迁移这些文件。
 
+### 共用一份本机配置
+
+如果把四个技能安装在已有的共享 `skills` 目录，可以在它旁边建立 `skill-profiles/scientific-figure-workflow/`。把项目 JSON 和可选的 `fonts.json` 放在那里，两个客户端都从技能的真实路径定位文件。`fonts.json` 支持 `graphik_dir`（字体目录）与 `math_font`（数学字体文件），值须为完整路径。仓库默认忽略这个本机目录。
+
+环境变量优先于本机配置。未设置 `SCIENTIFIC_FIGURE_PROFILES` 时，按名称查找的项目配置会自动使用上述目录。`default` 始终使用内置规范。`fonts.json` 只声明路径，不注册字体。请勿把本机配置加入公开提交。
+
 ## 验证范围
 
 ```powershell

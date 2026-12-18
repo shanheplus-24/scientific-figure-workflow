@@ -35,9 +35,10 @@ def _read(name_or_path):
         if p.name != str(name_or_path) or not p.name:
             raise SystemExit("Use a profile name or an explicit JSON path")
         p = PROFILE_DIR / f"{name_or_path}.json"
-        external = os.environ.get("SCIENTIFIC_FIGURE_PROFILES")
-        if external and name_or_path != "default" and not p.exists():
-            p = Path(external) / p.name
+        if name_or_path != "default" and not p.exists():
+            fallback = PROFILE_DIR.parents[2] / "skill-profiles" / "scientific-figure-workflow"
+            external = os.environ.get("SCIENTIFIC_FIGURE_PROFILES")
+            p = (Path(external) if external else fallback) / p.name
     if not p.is_file():
         raise SystemExit(f"profile not found: {p}")
     return json.loads(p.read_text(encoding="utf-8-sig")), p.resolve()
