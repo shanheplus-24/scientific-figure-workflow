@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研图稿与论文排版"
+  short_description: "将科研图转成可编辑的 PPT，统一 Word 版式并检查 PDF 输出质量"
+  default_prompt: "请用 $vector-ppt-word-pdf 将这张 SVG 重建为可编辑的 PowerPoint 图稿，按内置样式排版并检查文字和线条。"

@@ -1,0 +1,123 @@
+{
+  "name": "default",
+  "description": "Built-in scientific figure and manuscript style. See style.md.",
+  "fonts": {
+    "text": "Graphik",
+    "semibold": "Graphik Semibold",
+    "italic": "Graphik",
+    "math": "Latin Modern Math",
+    "allowed": ["Graphik", "Graphik Semibold", "Latin Modern Math"],
+    "missing_glyphs": "system_fallback",
+    "math_missing_glyphs": "forbidden"
+  },
+  "figure": {
+    "text_pt": {
+      "default": 7,
+      "tick": 7,
+      "axis_title": 7,
+      "legend": 7,
+      "annotation": 7,
+      "title": 7,
+      "panel_label": 7
+    },
+    "panel_label": {"font": "Graphik Semibold", "case": "lower", "position": "top-left"},
+    "bold_font": "Graphik Semibold",
+    "line_pt": {
+      "axis": 0.8,
+      "tick": 0.8,
+      "data": 1.0,
+      "legend_line": 1.0,
+      "bar_outline": 0.5,
+      "whisker": 0.5
+    },
+    "tick_len_pt": {"major": 3.0, "minor": 1.5},
+    "pad_pt": {"tick_label": 3.5, "axis_title": 4.0},
+    "axis_range": "major_ticks",
+    "plot_area_cm": {"standard": [4.0, 3.6]},
+    "layout": {
+      "slide_width_cm": 18.0,
+      "total_width_cm": 18.0,
+      "max_columns": 3,
+      "two_columns": "scale_4.0:3.6_to_width",
+      "single": "content_width_left_aligned"
+    },
+    "background": "transparent",
+    "legend_key_cm": null,
+    "min_stroke_pt": 0.025,
+    "superscript_baseline": 30000,
+    "subscript_baseline": -25000
+  },
+  "colour": {
+    "palette": ["1D72B2", "25819D", "6BB2AD", "D1B47E", "EB9E78", "C56E6F"],
+    "raster_palette": ["1D72B2", "25819D", "B0DEDA", "D1B47E", "EB9E78", "C56E6F"],
+    "grey": "A9ADBA",
+    "black": "000000",
+    "near_black_L": 30,
+    "series_pick": {
+      "1": [1],
+      "2": [1, 6],
+      "3": [1, 3, 6],
+      "4": [1, 3, 4, 6],
+      "5": [1, 2, 3, 5, 6],
+      "6": [1, 2, 3, 4, 5, 6]
+    },
+    "pair": [1, 6],
+    "bars": {
+      "1": ["1D72B2"],
+      "2": ["1D72B2", "C56E6F"],
+      "3": ["1D72B2", "A9ADBA", "C56E6F"]
+    },
+    "bar_gap_fraction": 0.15,
+    "tint_fraction": 0.25,
+    "tint_roles": {"warm": "EB9E78", "night": "1D72B2"},
+    "opaque": true,
+    "alpha_exceptions": []
+  },
+  "word": {
+    "page": {"size": "Letter", "margin_cm": 1.9, "header_footer_cm": 1.1, "columns": 1},
+    "line_numbers": {"count_by": 5, "restart": "newPage", "font_pt": 8},
+    "page_number": {"position": "footer_center", "font_pt": 9},
+    "accent": "1D72B2",
+    "lang": "en-US",
+    "body": {"pt": 10, "line": "atLeast", "line_pt": 21.2, "after_pt": 8, "before_pt": 0, "snap_to_grid": false, "align": "both"},
+    "inline_math_paragraph": {"line": "exact", "line_pt": 21.2},
+    "math_pt": 10,
+    "title": {"pt": 16, "semibold": true, "align": "left", "line_multiple": 1.15, "after_pt": 8},
+    "doc_label": {"pt": 14, "semibold": true, "align": "left", "after_pt": 8},
+    "authors": {"pt": 10, "align": "left", "line_multiple": 1.15},
+    "affiliations": {"pt": 9, "align": "left", "line_multiple": 1.15},
+    "heading1": {"pt": 12, "semibold": true, "colour": "000000", "align": "left", "after_pt": 8, "keep_next": true,
+                 "page_break_before": {"si_notes": true, "si_references": true, "other": false}},
+    "subheading": {"pt": 10, "semibold": true, "align": "left", "keep_next": true, "separate_paragraph": true},
+    "caption": {"pt": 9, "semibold": true, "colour": "accent", "align": "both", "before_pt": 0, "after_pt": 12,
+                "labels": {"main": "Fig. {n} | ", "extended": "Extended Data Fig. {n} | ", "supplementary": "Supplementary Fig. {n} | ",
+                           "table_main": "Table {n} | ", "table_supplementary": "Supplementary Table {n} | "}},
+    "figure_paragraph": {"align": "center", "before_pt": 6, "after_pt": 6, "keep_next": true},
+    "table": {"pt": 9, "align_cells": "center", "align_table": "center", "before_pt": 0, "after_pt": 0, "borders": "keep"},
+    "references": {"pt": 9, "align": "left", "link_doi_url": true, "link_look": "plain"},
+    "toc": {"pt": 10},
+    "cross_reference": {"semibold": true, "colour": "accent", "underline": false},
+    "hyperlink": {"colour": "accent", "underline": true},
+    "body_colour": "000000",
+    "line_pt_uniform": true,
+    "revisions": {"text_edits": "tracked", "author": "", "formatting": "untracked", "figures": "untracked"},
+    "keep_on_unify": ["text", "semantic_character_formatting", "equations", "fields", "bookmarks", "comments", "revisions"]
+  },
+  "text_rules": {
+    "number_unit_space": "U+0020",
+    "degree_compass": "° N",
+    "times": " × ",
+    "minus": "U+2212",
+    "approx": "~",
+    "range": "U+2013"
+  },
+  "pdf": {
+    "k": 8,
+    "stroke_floor_pt": 0.872,
+    "photo_sharpness_min": 0.8,
+    "photo_ppi_report_below": 300,
+    "photo_ppi_max": 1200,
+    "bookmarks": true,
+    "lang": "en-US"
+  }
+}

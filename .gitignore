@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.log
+*.ttf
+*.otf
+*.pptx
+*.docx
+*.pdf
+*.zip
+local-acceptance*/
+local/
+skills/vector-ppt-word-pdf/profiles/*.json
+!skills/vector-ppt-word-pdf/profiles/default.json
