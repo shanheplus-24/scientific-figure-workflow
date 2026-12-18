@@ -74,6 +74,8 @@
     "alpha_exceptions": []
   },
   "word": {
+    "font": "Harding Text",
+    "emphasis_font": "Harding Text Semibold",
     "page": {"size": "Letter", "margin_cm": 1.9, "header_footer_cm": 1.1, "columns": 1},
     "line_numbers": {"count_by": 5, "restart": "newPage", "font_pt": 8},
     "page_number": {"position": "footer_center", "font_pt": 9},

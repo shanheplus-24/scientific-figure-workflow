@@ -449,7 +449,7 @@ def main():
     ap.add_argument("--no-bookmarks-ok", action="store_true", help="do not flag a PDF without bookmarks")
     a = ap.parse_args()
     prof = load_profile(a.profile)
-    names = [x.strip() for x in (a.allow.split(",") if a.allow else prof["fonts"]["allowed"]) if x.strip()]
+    names = [x.strip() for x in (a.allow.split(",") if a.allow else list(dict.fromkeys(prof["fonts"]["allowed"]+[prof["word"]["font"],prof["word"]["emphasis_font"]]))) if x.strip()]
     allow = [norm(x) for x in names]
     min_dpi = a.min_dpi if a.min_dpi is not None else prof["pdf"]["photo_ppi_report_below"]
     lang = a.lang if a.lang is not None else prof["pdf"]["lang"]

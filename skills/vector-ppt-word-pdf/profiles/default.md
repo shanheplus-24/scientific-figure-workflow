@@ -6,7 +6,7 @@
 
 | 段 | 内容 | 来源 |
 | --- | --- | --- |
-| `fonts` | Graphik 正文，Graphik Semibold 加粗（不用 Bold，不用合成加粗），Latin Modern Math 公式；缺字由系统字体补（`system_fallback`），公式里不允许缺字（`forbidden`） | §4.2 字体行 |
+| `fonts` | 图内文字 Graphik，Graphik Semibold 加粗（不用 Bold，不用合成加粗），Latin Modern Math 公式；缺字由系统字体补（`system_fallback`），公式里不允许缺字（`forbidden`） | §4.2 字体行 |
 | `figure.text_pt` | 所有文字 7 pt | §4.2 |
 | `figure.panel_label` | Graphik Semibold、小写、左上角 | §4.2 panel 编号 |
 | `figure.line_pt` | 坐标轴、刻度 0.8 pt，数据曲线 1.0 pt；柱子描边、误差棒 0.5 pt | §4.2 线宽；后两项是 `nature-figure` 的默认值 |
@@ -18,7 +18,7 @@
 | `figure.superscript_baseline` 等 | PowerPoint 原生上下标的基线偏移（30000 / −25000，即 30 %、−25 %） | §4.4 |
 | `colour` | 六色、色带第 3 色 `B0DEDA`、唯一灰 `A9ADBA`、取色表、两组对比 1 + 6、柱子 1/2/3 组、25 % 浅色、近黑 L < 30、默认不透明 | §4.2 颜色规则 |
 | `colour.bar_gap_fraction`、`tint_roles` | 柱间距 15 %；浅底的两种用途（暖 = 杏、夜 = 蓝）；不默认使用灰色背景 | 矢量化通用规则和 §4.2，灰色仅用于柱子 |
-| `word` | Letter、边距 1.90 cm、行号每 5 行、正文 Graphik 10 pt 至少 21.2 pt 段后 8 pt、图题表题 9 pt Semibold 强调色 `1D72B2`、en-US、书签等 | §4.7；内置默认值 |
+| `word` | Letter、边距 1.90 cm、行号每 5 行、正文 Harding Text 10 pt 至少 21.2 pt 段后 8 pt、图题表题 9 pt Semibold 强调色 `1D72B2`、en-US、书签等 | §4.7；内置默认值 |
 | `text_rules` | 数值与单位之间普通空格、`° N`、` × `、负号 U+2212、约数 `~`、范围 en dash。检查脚本只报告 | 内置默认值 |
 | `pdf` | k = 8、描边下限 0.872 pt、照片清晰度 ≥ 0.8、低于 300 ppi 报告、高于 1200 ppi 降到 1200、生成书签、语言 en-US | 内置默认值 |
 

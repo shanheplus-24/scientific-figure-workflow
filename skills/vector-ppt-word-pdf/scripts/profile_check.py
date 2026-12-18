@@ -132,8 +132,8 @@ def check(rules_path, prof):
     if s47:
         cmp("word.page", grab(r"默认结构：(\w+)，", s47, "paper", errors, cast=None), w["page"]["size"])
         cmp("word.margin_cm", grab(r"边距 " + CN_NUM + " cm", s47, "margin", errors), w["page"]["margin_cm"])
-        cmp("word.body_font", grab(r"正文 (\S+) " + CN_NUM + " pt", s47, "body font", errors, cast=None), prof["fonts"]["text"])
-        cmp("word.body_pt", grab(r"正文 \S+ " + CN_NUM + " pt", s47, "body size", errors), w["body"]["pt"])
+        cmp("word.body_font", grab(r"正文 ([^，\n]+?) " + CN_NUM + " pt", s47, "body font", errors, cast=None), w["font"])
+        cmp("word.body_pt", grab(r"正文 [^，\n]+? " + CN_NUM + " pt", s47, "body size", errors), w["body"]["pt"])
         cmp("word.line_pt", grab(r"行距至少 " + CN_NUM + " pt", s47, "line pitch", errors), w["body"]["line_pt"])
         cmp("word.after_pt", grab(r"段后 " + CN_NUM + " pt", s47, "space after", errors), w["body"]["after_pt"])
         cmp("word.line_numbers", grab(r"每 " + CN_NUM + " 行一个行号", s47, "line numbers", errors), w["line_numbers"]["count_by"])

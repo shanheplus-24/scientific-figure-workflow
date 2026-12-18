@@ -1,4 +1,4 @@
-"""Restore matched DOCX SVG photos into a new PDF (no Office). Requires pikepdf, PyMuPDF,
+"""Restore matched DOCX SVG and plain rectangular raster photos into a new PDF (no Office). Requires pikepdf, PyMuPDF,
 Pillow, lxml and numpy. Usage: upres_pdf_photos.py in.docx word.pdf out.pdf report.txt
 [--max-ppi 1200] [--mean-tol 0.03]. Never upscale. Full success requires a bijection of
 source draws and PDF placements, colour/alpha + geometry agreement, and a post-save pixel
@@ -93,7 +93,29 @@ def docx_photos(path):
         part='word/document.xml';root=xml(z.read(part)); targets=rels(z,part); out=[];seen=0; parts=set()
         for k,dr in enumerate(root.iter(W+'drawing'),1):
             refs=list(dr.iter(ASVG+'svgBlip'))
-            if not refs:continue
+            if not refs:
+                # Only a plain rectangular picture. Do not undo masks, cropping,
+                # artistic effects, or changes to contrast and colour.
+                a='{http://schemas.openxmlformats.org/drawingml/2006/main}'
+                pics=list(dr.iter('{http://schemas.openxmlformats.org/drawingml/2006/picture}pic'))
+                if not pics: continue
+                need(len(pics)==1,'grouped raster drawing')
+                pic=pics[0]
+                blips=list(pic.iter(a+'blip'))
+                sz=dr.find('.//'+WP+'extent')
+                need(len(blips)==1 and sz is not None and not len(blips[0]),'raster effect or unresolved picture')
+                target=targets[blips[0].get(R+'embed')]
+                need(target.lower().endswith(('.png','.jpg','.jpeg')),'unsupported raster type')
+                for e in pic.iter():
+                    if e.tag==a+'prstGeom':need(e.get('prst')=='rect','masked picture')
+                    if e.tag==a+'xfrm':need(all(e.get(attr) in (None,'0','false') for attr in ('rot','flipH','flipV')),'transformed picture')
+                    if e.tag in (a+'srcRect',a+'fillRect'):need(not any(int(v) for v in e.attrib.values()),'cropped picture')
+                    need(e.tag not in (a+'tile',a+'custGeom',a+'effectLst',a+'effectDag',a+'scene3d',a+'sp3d'),'unsupported drawing effect')
+                im=read_image(z.read(target))
+                dims=[int(sz.get(attr))/12700 for attr in ('cx','cy')]
+                out.append(dict(tag=f'drawing{k}:{target}',pic=im,box=(0,0,*im.size),axes=np.diag(dims),
+                                origin=np.zeros(2),drawing=k))
+                continue
             sz=dr.find('.//'+WP+'extent');need(len(refs)==1 and sz is not None,'missing/ambiguous DOCX drawing extent')
             # Drawing-level crop / transform changes the coordinate basis used for matching.
             for e in dr.iter():
@@ -237,7 +259,7 @@ def replaced_resources(pdf,resources,edits):
 
 
 def restore(docx,pdf_path,out,report,max_ppi=1200.,mean_tol=.03):
-    paths_new([docx,pdf_path],[out,report]);rows=['Scope: source pixels = DOCX SVG; PPT provenance/sharpness requires separate upstream verification.'];done=[]
+    paths_new([docx,pdf_path],[out,report]);rows=['Scope: source pixels = DOCX drawings; PPT provenance/sharpness requires separate upstream verification.'];done=[]
     try:
         need(0<mean_tol<=.05 and 0<max_ppi<=1200,'invalid comparison tolerance/ppi cap')
         variants=docx_photos(docx);expected={v['tag'] for v in variants}; matched=set();anchors=defaultdict(list)

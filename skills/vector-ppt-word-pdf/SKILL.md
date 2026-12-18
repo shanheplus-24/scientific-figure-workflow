@@ -1,12 +1,14 @@
 ---
 name: vector-ppt-word-pdf
 description: >-
-  将科研 SVG、EMF 和已有 PPT 图稿重建为可编辑的 PowerPoint 对象，按 Graphik 7 pt 和六色板统一图稿，排版 Word 主稿或补充材料，并核验导出 PDF 的字体、照片、线条与书签。适用于整条流程或其中任一阶段。仅从数据出图时使用 nature-figure 或 origin-figure。
+  处理直接提供的科研 PNG、SVG、EMF、PPTX、Word 主稿及 SI 和 PDF。按文件内容选择起点，重建可编辑的 PPT 图稿、统一配色、识别多节 DOCX 并排版、指定 Word 字体或导出和核验 PDF。绘图用 Graphik 7 pt，Word 默认 Harding Text。仅从原始数据出图时使用 nature-figure 或 origin-figure。
 ---
 
 # 科研图稿与论文排版
 
-从用户已有的文件开始，只执行所需阶段。SVG/EMF 转原生图稿从 A 开始，已有原生 PPT 改版从 B 开始，Word 排版或插图从 C 开始，导出或检查 PDF 从 D 开始。
+只给文件时，先读[自动处理与路径](references/automatic.md)，用 `python -B scripts/auto_process.py "输入文件" --project "项目根目录"` 判断起点。用户已限定用途或格式时按其要求。PNG 从 A 的像素重建开始，SVG/EMF 从 A 开始，原生 PPT 从 B 开始，DOCX 从 C 进入排版和 D 的 PDF 导出，PDF 直接检查。脚本输出 `review` 时继续查看计划、应用已核实的映射并检查渲染，处理完再交付。
+
+Word 使用 Harding Text 和 Harding Text Semibold。用户临时指定字体时传 `--word-font`，强调字体可另传 `--word-emphasis`。绘图文字与公式字体不跟随 Word 更换。处理顺序和可编辑范围见下文。
 
 ## 开始前
 

@@ -4,12 +4,25 @@
 
 **[下载整套技能](https://github.com/shanheplus-24/scientific-figure-workflow/archive/refs/heads/main.zip)** · [主技能说明](skills/vector-ppt-word-pdf/SKILL.md) · [图稿和 Word 规范](skills/vector-ppt-word-pdf/profiles/style.md) · [常见导出问题](skills/vector-ppt-word-pdf/references/pain-points.md)
 
+## 直接给一个文件
+
+在 Codex 或 Claude 中附上科研图稿或稿件，技能会判断起点。默认把 PNG、SVG 或 EMF 做成 PPTX，把 Word 主稿或补充材料排成新的 DOCX 并导出 PDF。只需要换字体时，可以说“这篇用 Times New Roman，图中文字不变，只给我 Word”。
+
+[自动处理、脚本路径与命令示例](skills/vector-ppt-word-pdf/references/automatic.md) · [输入识别程序](skills/vector-ppt-word-pdf/scripts/auto_process.py)
+
+```powershell
+python -B "./skills/vector-ppt-word-pdf/scripts/auto_process.py" "./Input/paper.docx" --project "."
+```
+
+Word 默认 Harding Text。用 `--word-font "Graphik"` 可只对当前文稿换字体。生成文件放在 `Output/`，识别清单与核验结果放在 `Validation/workflow-*/`。本机项目配置和字体路径请保存在仓库外。
+
 ## 从手头的文件开始
 
 | 你已有的文件 | 可以做什么 | 使用的技能 |
 | --- | --- | --- |
 | 实验数据、Python 或 R 脚本 | 绘制单图或多面板图，检查对齐、标注碰撞和最终尺寸 | [nature-figure](skills/nature-figure/SKILL.md) |
 | Origin 项目 | 在 Origin 中修改原生图，保留数据关联，交付 OPJU 和 PDF | [origin-figure](skills/origin-figure/SKILL.md) |
+| PNG 科研图 | 本地 OCR、坐标轴、实色柱形和单值曲线重建。复杂区域保留原像素，按原图复核 | [像素重建](skills/vector-ppt-word-pdf/scripts/vectorize/png_rebuild.py) |
 | SVG、EMF 或含这些图片的 PPTX | 把支持的文字与几何对象重建为 PowerPoint 原生对象 | [vector-ppt-word-pdf](skills/vector-ppt-word-pdf/SKILL.md) |
 | 原生 PPT 图稿 | 清点颜色，根据已确认的对象角色统一字体、线宽、面板尺寸和系列配色 | 同上 |
 | Word 主稿、补充材料或 PDF | 插图、统一段落版式，检查公式、字体嵌入、书签、链接和照片分辨率 | 同上 |
@@ -33,8 +46,8 @@
 | 图中文字 | Graphik 7 pt，强调与小写面板编号用 Graphik Semibold，公式和数学符号用 Latin Modern Math |
 | 系列颜色 | 从低到高依次为 `#1D72B2`、`#25819D`、`#6BB2AD`、`#D1B47E`、`#EB9E78`、`#C56E6F`。两组对比用首尾两色 |
 | 尺寸与线条 | 标准绘图区 4.0 × 3.6 cm，整组宽 18 cm。两栏等比例放大，最多三栏。坐标轴和刻度 0.8 pt，数据线 1.0 pt |
-| Word 正文 | Letter，页边距 1.90 cm，Graphik 10 pt，行距至少 21.2 pt，段后 8 pt，每 5 行标行号 |
-| 图题与表题 | Graphik Semibold 9 pt，强调色 `#1D72B2`。文档语言默认 en-US，PDF 从标题生成书签 |
+| Word 正文 | Letter，页边距 1.90 cm，Harding Text 10 pt，行距至少 21.2 pt，段后 8 pt，每 5 行标行号 |
+| 图题与表题 | Harding Text Semibold 9 pt，强调色 `#1D72B2`。文档语言默认 en-US，PDF 从标题生成书签 |
 | 输出 | 科研数据图默认导出矢量 PDF。进入 PPT 或 Word 时另存交接 SVG。按要求导出透明 PNG 时用 600 dpi |
 
 [默认配置说明](skills/vector-ppt-word-pdf/profiles/default.md)列出具体字段。照片、显微图和密集热图中的位图部分保留像素，可移动或替换。重建的自由曲线可编辑形状，不带可回算的 Excel 数据。
@@ -72,7 +85,7 @@ python -B .\check_bundle.py --files-only
 python -m pip install -r .\requirements-windows.txt
 ```
 
-使用有授权的 Graphik 和 Latin Modern Math，并确认 Office 可识别。Python 绘图默认从 Windows 字体目录读取。若字体位于其他位置，请在当前 PowerShell 中指定实际路径。下方示例使用用户字体目录。
+使用有授权的 Harding Text、Graphik 和 Latin Modern Math，并确认 Office 可识别。Python 绘图默认从 Windows 字体目录读取。若字体位于其他位置，请在当前 PowerShell 中指定实际路径。下方示例使用用户字体目录。
 
 ```powershell
 $fonts = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
@@ -100,7 +113,7 @@ $env:SCIENTIFIC_FIGURE_PROFILES = Join-Path $HOME 'figure-profiles'
 python -B .\skills\vector-ppt-word-pdf\scripts\house_profile.py sample
 ```
 
-将上面的目录改成备份所在位置。支持 `--profile` 的工具可按名称选取项目，也可以直接传 JSON 路径。Word 全文排版使用内置默认配置。项目设置不会自动上传，新电脑需要单独迁移这些文件。
+将上面的目录改成备份所在位置。支持 `--profile` 的工具可按名称选取项目，也可以直接传 JSON 路径。Word 排版支持单次指定字体。项目设置不会自动上传，新电脑需要单独迁移这些文件。
 
 ### 共用一份本机配置
 
@@ -116,7 +129,7 @@ python -B .\verification\run_offline_acceptance.py .\local-acceptance
 
 请使用新的输出目录。离线测试覆盖矢量转换、配色和尺寸、Word 文档结构、照片恢复与 PDF 检查。它跳过需要 PowerPoint 的用例。正式处理稿件前，用目标电脑的 Office 试做一页，检查公式、图例、色标接缝、文字检索和书签。含照片的稿件应分别核对 PPT 到 SVG、DOCX 到 PDF 两次转换的像素。
 
-需要人工确认的情形包括复杂 OLE 对象、多节 Word 文档、斜排文字以及照片和文字被合并成同一位图的页面。详细说明见[矢量转换](skills/vector-ppt-word-pdf/references/vectorize.md)、[配色与布局](skills/vector-ppt-word-pdf/references/colour-layout.md)和 [Word 排版](skills/vector-ppt-word-pdf/references/word-layout.md)。
+需要人工确认的情形包括复杂 OLE 对象、含特殊分节或受保护内容的 Word 文档、斜排文字以及照片和文字被合并成同一位图的页面。详细说明见[矢量转换](skills/vector-ppt-word-pdf/references/vectorize.md)、[配色与布局](skills/vector-ppt-word-pdf/references/colour-layout.md)和 [Word 排版](skills/vector-ppt-word-pdf/references/word-layout.md)。
 
 ## 来源与许可
 
