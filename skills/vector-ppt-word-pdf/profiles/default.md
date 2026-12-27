@@ -13,7 +13,7 @@
 | `figure.tick_len_pt`、`pad_pt` | 主刻度 3 pt、次刻度 1.5 pt；刻度文字距刻度 3.5 pt、轴标题距刻度文字 4 pt | §4.2 |
 | `figure.axis_range` | `major_ticks`：坐标轴从主刻度起止。本技能只报告不符合的轴，不自动改；有数据的建议重绘 | §4.2；内置默认值 |
 | `figure.plot_area_cm` | 4.0 × 3.6 cm | §4.3 |
-| `figure.layout` | 页宽 18 cm、每行最多 3 栏；2 栏时按 4.0:3.6 放大铺满；单图按内容宽度靠左，不拉伸 | §4.3 |
+| `figure.layout` | 页宽 18 cm、每行最多 3 栏；2 栏时用三栏网格的前两栏，不放大；单图按内容宽度靠左，不拉伸 | §4.3 |
 | `figure.legend_key_cm` | `null`：不固定图例键长度，按绘图工具默认 | — |
 | `figure.superscript_baseline` 等 | PowerPoint 原生上下标的基线偏移（30000 / −25000，即 30 %、−25 %） | §4.4 |
 | `colour` | 六色、色带第 3 色 `B0DEDA`、唯一灰 `A9ADBA`、取色表、两组对比 1 + 6、柱子 1/2/3 组、25 % 浅色、近黑 L < 30、默认不透明 | §4.2 颜色规则 |

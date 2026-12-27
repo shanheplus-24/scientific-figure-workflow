@@ -38,7 +38,7 @@
       "slide_width_cm": 18.0,
       "total_width_cm": 18.0,
       "max_columns": 3,
-      "two_columns": "scale_4.0:3.6_to_width",
+      "two_columns": "three_column_grid",
       "single": "content_width_left_aligned"
     },
     "background": "transparent",

@@ -32,7 +32,7 @@ legends and panel labels are outside it.
 | --- | --- | --- |
 | Single panel | By content | 4.0 × 3.6 cm; on request, enlarge at 4.0:3.6 to fill 18 cm |
 | Three per row (3 panels; 5–6 as 3×2; and so on) | 18 cm | 4.0 × 3.6 cm |
-| Two per row (2 panels as 1×2; 4 as 2×2) | 18 cm | Enlarged at 4.0:3.6 to fill 18 cm |
+| Two per row (2 panels as 1×2; 4 as 2×2) | 18 cm | 4.0 × 3.6 cm in the first two columns of the three-column grid; not enlarged. The third column stays empty or holds the legend |
 
 - At most three panels per row; a short last row aligns with the columns above.
 - Resolve crowding by moving margins and panels, never by shrinking text or

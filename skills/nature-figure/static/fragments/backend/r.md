@@ -43,16 +43,18 @@ theme_set(theme_house())
 update_geom_defaults("line", list(linewidth = pt_lw(1.0)))
 update_geom_defaults("path", list(linewidth = pt_lw(1.0)))
 
-# Exact plot areas: 4.0 x 3.6 cm for 1 or 3-per-row; 2-per-row (2 or 4 panels)
-# enlarges at 4.0:3.6 to fill 18 cm. At most three panels per row.
+# Exact plot areas: 4.0 x 3.6 cm for every layout. 2-per-row (2 or 4 panels)
+# keeps the three-column grid and is not enlarged: the figure is as wide as the
+# first two columns and sits at the left of the 18 cm page. At most three per row.
 house_layout <- function(n) {
   ncol <- if (n == 1) 1 else if (n %in% c(2, 4)) 2 else 3
   nrow <- ceiling(n / ncol)
-  w <- if (ncol == 2) (18 - 1.3 - 0.4 - 2.0) / 2 else 4.0
+  w <- 4.0
+  gap <- (18 - 1.3 - 0.4 - 3 * w) / 2
   h <- w * 3.6 / 4.0
   list(
     ncol = ncol, nrow = nrow, w_cm = w, h_cm = h,
-    fig_w_cm = if (ncol == 1) 1.3 + w + 0.4 else 18,
+    fig_w_cm = if (ncol == 3) 18 else 1.3 + ncol * w + (ncol - 1) * gap + 0.4,
     fig_h_cm = 0.5 + nrow * h + (nrow - 1) * 1.4 + 1.0
   )
 }

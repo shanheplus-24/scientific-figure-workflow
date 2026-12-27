@@ -15,8 +15,8 @@ Implements the bundled plotting rules (static/core/house-style.md):
   if limits are set by hand, set them to major-tick values.
 - Transparent figure, axes, legend and saved-file background.
 - Plot area (inside the axes frame) 4.0 x 3.6 cm.  Groups are 18 cm wide with
-  at most three columns; two-column rows (2 or 4 panels) enlarge the plot area
-  at the same 4.0:3.6 ratio to fill 18 cm.  A single panel keeps 4.0 x 3.6 cm
+  at most three columns; two-column rows (2 or 4 panels) keep the same plot area
+  in the first two columns of the three-column grid.  A single panel keeps 4.0 x 3.6 cm
   with the figure width set by its content, or fills 18 cm on request.
 - House colours: six colours 1D72B2 25819D 6BB2AD D1B47E EB9E78 C56E6F ordered
   low -> high (``ordered_colors``), blue + red for two-group contrasts, one grey
@@ -70,7 +70,6 @@ RIGHT_CM = 0.4
 TOP_CM = 0.5
 BOTTOM_CM = 1.0
 ROW_GAP_CM = 1.4
-TWO_COL_GAP_CM = 2.0
 
 # Panel label offset from the axes top-left corner, in points.
 PANEL_LABEL_OFFSET_PT = (-26.0, 4.0)
@@ -461,7 +460,8 @@ class HouseLayout:
         """Figure-fraction GridSpec parameters that give the exact plot areas."""
         return {
             "left": LEFT_CM / self.fig_w_cm,
-            "right": 1 - RIGHT_CM / self.fig_w_cm,
+            "right": (LEFT_CM + self.ncols * self.plot_w_cm + (self.ncols - 1) * self.col_gap_cm)
+            / self.fig_w_cm,
             "bottom": BOTTOM_CM / self.fig_h_cm,
             "top": 1 - TOP_CM / self.fig_h_cm,
             "wspace": self.col_gap_cm / self.plot_w_cm,
@@ -480,14 +480,9 @@ def compute_layout(n_panels: int, *, fill_width: bool = False) -> HouseLayout:
             plot_w, plot_h = PLOT_W_CM, PLOT_H_CM
             fig_w = LEFT_CM + plot_w + RIGHT_CM
         gap = 0.0
-    elif ncols == 2:
-        gap = TWO_COL_GAP_CM
-        plot_w = (GROUP_WIDTH_CM - LEFT_CM - RIGHT_CM - gap) / 2
-        plot_h = plot_w * PLOT_H_CM / PLOT_W_CM
-        fig_w = GROUP_WIDTH_CM
-    else:
+    else:  # two-column rows take the first two columns of the three-column grid
         plot_w, plot_h = PLOT_W_CM, PLOT_H_CM
-        gap = (GROUP_WIDTH_CM - LEFT_CM - RIGHT_CM - ncols * plot_w) / (ncols - 1)
+        gap = (GROUP_WIDTH_CM - LEFT_CM - RIGHT_CM - MAX_COLS * plot_w) / (MAX_COLS - 1)
         fig_w = GROUP_WIDTH_CM
     fig_h = TOP_CM + nrows * plot_h + (nrows - 1) * ROW_GAP_CM + BOTTOM_CM
     return HouseLayout(n_panels, nrows, ncols, plot_w, plot_h, gap, fig_w, fig_h)

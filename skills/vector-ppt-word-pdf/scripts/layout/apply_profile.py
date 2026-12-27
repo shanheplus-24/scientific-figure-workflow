@@ -7,8 +7,9 @@ Panels with fig1_sizes also require figure_kind=main, extended, or figure1. Figu
 size schedule is refused rather than silently restyled; extended selects text_pt_ed automatically.
 frame must be a rectangular outline; members are explicit leaf IDs; bar_rows opts into equal-width,
 evenly spaced bars (gap = profile fraction of centre spacing). Set text_table=text_pt_ed for ED.
-Two-column panels need available_width_cm (approved physical width of ONE data frame); height follows
-profile ratio. With other layouts panel sizes are read directly from the profile. origin_cm defaults
+Panel sizes are read from the profile for one, two and three columns; two-column rows use the first two
+columns of the three-column grid. available_width_cm (physical width of ONE data frame, height at the
+profile ratio) enlarges a two-column panel only when the user asked for it. origin_cm defaults
 to old frame origin. Tick lengths keep the endpoint at the frame; labels keep physical box dimensions.
 Page width changes only when all slides are represented. Non-member objects are not modified. The
 report distinguishes geometric/structural checks from visual checks. No Office renderer is invoked.
@@ -97,7 +98,7 @@ def apply(src, plan, dest, profile_name, rules=None):
         src_box=frame.bbox; x,y,X,Y=src_box; w=X-x; h=Y-y; require(w>0 and h>0,'degenerate frame')
         W,H=fig['plot_area_cm'][spec.get('size_class','standard')]; cols=spec.get('columns',1)
         require(type(cols) is int and 1<=cols<=fig['layout']['max_columns'],'invalid number of panel columns')
-        if cols==2:
+        if cols==2 and 'available_width_cm' in spec:
             width=spec['available_width_cm']; require(0<width<=fig['layout']['slide_width_cm']/2,'invalid column width')
             H=width*H/W; W=width
         else: require('available_width_cm' not in spec,'explicit width only accepted for two columns')

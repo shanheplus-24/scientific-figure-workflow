@@ -43,7 +43,7 @@ its stage-specific main-figure, Extended Data and legend contracts.
 | Core conclusion | One-sentence claim exists and every panel maps to it |
 | Archetype | Figure has a declared archetype and panel hierarchy |
 | Backend exclusivity | The selected backend produced all plotting, previews, exports, and visual QA renders |
-| Final size | House layout (`core/house-style.md`): plot areas 4.0 × 3.6 cm (enlarged at 4.0:3.6 for two per row), groups 18 cm wide, single panels by content; height not above any user-named journal limit |
+| Final size | House layout (`core/house-style.md`): plot areas 4.0 × 3.6 cm (two per row: first two of three columns, not enlarged), groups 18 cm wide, single panels by content; height not above any user-named journal limit |
 | Text size | Every text element is Graphik 7 pt at final size |
 | Rendered glyph floor | `audit_pdf_text.py --min-pt 4.5` passes; normal text runs are 7 pt, smaller runs are only native super/subscripts |
 | Panel labels | Graphik Semibold lowercase, 7 pt, top-left |

@@ -13,7 +13,7 @@ from audit_panel_alignment import require_matplotlib_panel_alignment
 
 # House style (core/house-style.md): Graphik 7 pt everywhere, 0.8 pt axes/ticks,
 # 1.0 pt data lines, 3/1.5 pt ticks, transparent background, exact
-# 4.0 x 3.6 cm plot areas (2-per-row layouts enlarge to fill 18 cm).
+# 4.0 x 3.6 cm plot areas (2-per-row layouts use the first two of three columns).
 fig, axes, layout = new_house_figure(3)          # a, b, c in one 18 cm row
 
 axes[0].set_ylabel(r"Uptake ($\mathregular{g\ g^{-1}}$)")   # native superscript
